@@ -10,7 +10,7 @@ Adapte o código do exercício 18 para que a saída do script:
 """
 
 busca = input("Quem você procura? ").strip()
-
+print()
 
 arquivo = "/home/diogospeck/Documents/Prog/estudoPython/sqluxo/sql/dataset/banco.db"
 
@@ -34,18 +34,18 @@ try:
         for total, item in enumerate(cur, start=1): # equivalente a fetchone() (ponteiro para uma tupla de cada vez)
             print(f"{item['id']} - {item['nome']} ", end="")
             try:
-                data = datetime.strptime(item['data'], "%Y-%m-%d")
+                data = datetime.strptime(item['data'], "%Y-%m-%d") # equivalente a date.fromisoformat(str(item['data']))
                 if data > datetime.now():
                     raise ValueError
                 idade = datetime.now().year-data.year
-                if not (datetime.now().month > data.month or (datetime.now().month == data.month and datetime.now().day >= data.day)):
+                if not (datetime.now().month > data.month or (datetime.now().month == data.month and datetime.now().day >= data.day)): # dava para comparar uma duas tuplas diretamente com mês,dia
                     idade-=1
                 print(f"nasceu em {datetime.strftime(data, '%d/%m/%Y')} e tem {(idade)} ano(s)")
 
             except ValueError:
                 print("está com a Data Inválida")
 
-        print(f"{("Nenhum registro encontrado" if total == 0 else f"{total} Item(s) encontrado(s)")}")
+        print(f"{("Nenhum registro encontrado" if total == 0 else f"\n{total} Item(s) encontrado(s)")}")
 
 
         cur.execute("CREATE TABLE IF NOT EXISTS pessoas(id INTEGER PRIMARY KEY AUTOINCREMENT, nome VARCHAR(100), data TEXT STRICT)")
