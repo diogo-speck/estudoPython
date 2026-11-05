@@ -1,0 +1,83 @@
+import sqlite3
+
+NOME_BANCO = "cadastro.db"
+
+def criarBanco() -> bool:
+    try:
+        with sqlite3.connect(NOME_BANCO) as db:
+            cur = db.cursor()
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS pessoas(
+                    cod INTEGER
+                    PRIMARY KEY AUTOINCREMENT,
+                    nome TEXT not NULL,
+                    altura REAL not NULL
+                );
+            """)
+            db.commit()
+            #db.rollback() cancela mas não precisa com with
+        return True
+    except sqlite3.Error as e:
+        print(f"Erro no banco de dados: {e}")
+        return False
+
+def cadastrar_pessoa(nome:str, altura:float) -> bool:
+    try:
+        with sqlite3.connect(NOME_BANCO) as db:
+            cur = db.cursor()
+            cur.execute(f"INSERT INTO pessoas (nome, altura) VALUES ('{nome}','{altura}')")
+            db.commit()
+            return True
+    except sqlite3.Error as e:
+        print(f"Erro no banco de dados: {e}")
+        return False
+
+def listar_pessoas() -> bool:
+    try:
+        total = 0
+        with sqlite3.connect(NOME_BANCO) as db:
+            cur = db.cursor()
+            cur.execute("SELECT * FROM pessoas LIMIT 15")
+            for total, item in enumerate(cur, start=1):
+                print(f"{item[0]} - {item[1]}", end="")
+                try:
+                    tam = item[2]
+                    if tam >= 0.628 and tam <= 2.51:
+                        print(f" - {item[2]}m")
+                    else:
+                        raise ValueError
+                except ValueError:
+                    print(" está com a Altura Inválida")
+            print(f"{("Nenhum registro encontrado" if total == 0 else f"\n{total} Pessoa(s) encontrada(s)")}")
+            return True
+    except sqlite3.Error as e:
+        print(f"Erro no banco de dados: {e}")
+        return False
+
+def atualizar_pessoa() -> bool:
+    pass
+
+def excluir_pessoa() -> bool:
+    pass
+
+def buscar_por_nome(busca:str) -> bool:
+    try:
+        total = 0
+        with sqlite3.connect(NOME_BANCO) as db:
+            cur = db.cursor()
+            cur.execute(f"SELECT * FROM pessoas WHERE 1=1 AND nome LIKE ? LIMIT 15", (f"%{busca}%",))
+            for total, item in enumerate(cur, start=1):
+                print(f"{item[0]} - {item[1]}", end="")
+                try:
+                    tam = item[2]
+                    if tam >= 0.628 and tam <= 2.51:
+                        print(f" - {item[2]}m")
+                    else:
+                        raise ValueError
+                except ValueError:
+                    print(" está com a Altura Inválida")
+            print(f"{("Nenhum registro encontrado" if total == 0 else f"\n{total} Pessoa(s) encontrada(s)")}")
+            return True
+    except sqlite3.Error as e:
+        print(f"Erro no banco de dados: {e}")
+        return False

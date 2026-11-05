@@ -49,3 +49,4 @@ Exemplos de polimorfismo no Python são os Overloads de funções e dos operador
 Na função len() por exemplo, a mesma função conta quantos caracteres tem em uma string, quantos elementos tem em uma lista e em um dicionário
 O operador + serve para indicar um número positivo, somar, concatenar e juntar listas
 3 "tipos" de polimorfismos em Python: Inclusão (sobreposição), Sobrecarga e 'Duck Typing' (método polimórfico)
+CRUD - Create Read Update Delete
