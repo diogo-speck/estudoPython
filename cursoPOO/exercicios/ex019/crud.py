@@ -25,7 +25,16 @@ def cadastrar_pessoa(nome:str, altura:float) -> bool:
     try:
         with sqlite3.connect(NOME_BANCO) as db:
             cur = db.cursor()
+            val_nome = nome.strip()
+            val_altura = str(altura).strip().replace(",", ".")
+            if not val_nome or not val_altura:
+                return False
+            try:
+                v_altura = float(val_altura)
+            except ValueError:
+                return False
             cur.execute(f"INSERT INTO pessoas (nome, altura) VALUES ('{nome}','{altura}')")
+            #cur.executemany
             db.commit()
             return True
     except sqlite3.Error as e:
