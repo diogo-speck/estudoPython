@@ -46,18 +46,19 @@ def listar_pessoas() -> bool:
         total = 0
         with sqlite3.connect(NOME_BANCO) as db:
             cur = db.cursor()
-            cur.execute("SELECT * FROM pessoas LIMIT 15")
+            cur.execute("SELECT * FROM pessoas LIMIT 15") # ORDER BY nome
+            print()
             for total, item in enumerate(cur, start=1):
-                print(f"{item[0]} - {item[1]}", end="")
+                print(f"{item[0]:<6}{item[1]:<28}", end="")
                 try:
                     tam = item[2]
                     if tam >= 0.628 and tam <= 2.51:
-                        print(f" - {item[2]}m")
+                        print(f"{tam:.2f}m")
                     else:
                         raise ValueError
                 except ValueError:
-                    print(" está com a Altura Inválida")
-            print(f"{("Nenhum registro encontrado" if total == 0 else f"\n{total} Pessoa(s) encontrada(s)")}")
+                    print(f"{'Altura Inválida'}")
+            print(f"{("Nenhum registro encontrado" if total == 0 else f"\n{total} Pessoa(s) encontrada(s)")}") # if not cur.fetchone()
             return True
     except sqlite3.Error as e:
         print(f"Erro no banco de dados: {e}")
@@ -74,18 +75,18 @@ def buscar_por_nome(busca:str) -> bool:
         total = 0
         with sqlite3.connect(NOME_BANCO) as db:
             cur = db.cursor()
-            cur.execute(f"SELECT * FROM pessoas WHERE 1=1 AND nome LIKE ? LIMIT 15", (f"%{busca}%",))
+            cur.execute(f"SELECT * FROM pessoas WHERE 1=1 AND nome LIKE ? ORDER BY nome LIMIT 15", (f"%{busca}%",))
             for total, item in enumerate(cur, start=1):
-                print(f"{item[0]} - {item[1]}", end="")
+                print(f"{item[0]:<6}{item[1]:<28}", end="")
                 try:
                     tam = item[2]
                     if tam >= 0.628 and tam <= 2.51:
-                        print(f" - {item[2]}m")
+                        print(f"{tam:.2f}m")
                     else:
                         raise ValueError
                 except ValueError:
-                    print(" está com a Altura Inválida")
-            print(f"{("Nenhum registro encontrado" if total == 0 else f"\n{total} Pessoa(s) encontrada(s)")}")
+                    print(f"{'Altura Inválida'}")
+            print(f"{("Nenhum registro encontrado com '"+busca+"'" if total == 0 else f"\n{total} Pessoa(s) encontrada(s)")}")
             return True
     except sqlite3.Error as e:
         print(f"Erro no banco de dados: {e}")
