@@ -13,12 +13,10 @@ venv/
 
 # JetBrains
 *.iml
-*.toml
 
 # Cache
 .pytest_cache/
 .mypy_cache/
-config.json
 
 # Distribuição
 dist/
@@ -26,9 +24,6 @@ build/
 
 # Dependências
 uv.lock
-
-#Api
-api.py
 
 #Bancos de Dados
 *.db
